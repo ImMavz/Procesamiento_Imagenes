@@ -57,11 +57,4 @@ control1/
 
 ---
 
-## 🏆 Cumplimiento de las Reglas de Oro
-
-1. **Cero Dependencias de Caja Negra:** Ninguna función importa ni llama a `cv2`, `skimage` o `scipy.ndimage`. Todo el pipeline se basa en `numpy` y bucles `for` nativos.
-2. **Inmutabilidad Absoluta:** Toda función clona la matriz de entrada con `.copy()`.
-3. **Respeto al Rango Dinámico Crudo:** No existe compresión previa a 8 bits en RM ni TAC. Los cálculos operan sobre `uint16` y `float64` en escala Hounsfield real.
-4. **Normalización Gaussiana Estricta:** Todo kernel gaussiano se normaliza dividiendo entre `np.sum(kernel)`, garantizando suma $1.0$.
-5. **Anonimización Clínica:** Las etiquetas PHI se limpian con cadena vacía `""` según norma DICOM PS 3.15 y estándares éticos HIPAA.
 
