@@ -28,7 +28,9 @@ def calcular_descriptor_ehd_mpeg7(imagen: np.ndarray,
     - Divide la imagen en num_bloques_grid x num_bloques_grid bloques (4x4 = 16 bloques).
     - Subdivide cada bloque en sub-bloques disjuntos de 2x2 píxeles.
     - Evalúa explícitamente los 5 filtros direccionales 2x2 mediante álgebra matricial
-      en NumPy puro y asigna la orientación dominante si max(|respuesta|) >= umbral_borde.
+      en NumPy puro. Si max(|respuesta|) >= umbral_borde asigna la orientación dominante;
+      si ningún filtro supera el umbral (región sin bordes), acumula el sub-bloque en el 5.º bin
+      ("No Orientado / Sin Dirección").
     - Devuelve matriz (16, 5), frecuencias normalizadas y vector plano de 80 características.
     """
     img = imagen.copy().astype(np.float64)
@@ -76,6 +78,9 @@ def calcular_descriptor_ehd_mpeg7(imagen: np.ndarray,
 
             for k_idx in range(5):
                 histograma_bloques[idx_bloque, k_idx] = int(np.sum(activos & (orient_dom == k_idx)))
+
+            # Los sub-bloques sin borde significativo (< umbral_borde) se asignan al 5.º bin (sin dirección)
+            histograma_bloques[idx_bloque, 4] += int(np.sum(~activos))
 
             histograma_norm[idx_bloque] = histograma_bloques[idx_bloque] / float(sub_conteo)
 

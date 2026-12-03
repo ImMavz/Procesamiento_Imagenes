@@ -203,7 +203,7 @@ Cada grupo de 5 valores cuantifica las orientaciones `V, H, D45, D135, Iso` en u
 # 16. Estructura de Archivos y Guía de Ejecución
 
 ```text
-control1/
+control1_2/
 ├── .agents/skills/          # Especificaciones técnicas de dominio, matemáticas y sustentación
 ├── docs/CONTEXTO_PROYECTO.md# Documentación detallada de arquitectura del Control 1
 ├── imagenes/                # Modalidades crudas (ImagenPlana, RMI .nii, tomografia .dcm)
@@ -218,6 +218,6 @@ control1/
 ```
 
 ### Ejecución en VS Code / Jupyter
-1. Abrir la carpeta `control1/` en VS Code y seleccionar [notebooks/Control_2_PDI.ipynb](notebooks/Control_2_PDI.ipynb) (o [notebooks/Control_1_PDI.ipynb](notebooks/Control_1_PDI.ipynb)).
+1. Abrir la carpeta `control1_2/` en VS Code y seleccionar [notebooks/Control_2_PDI.ipynb](notebooks/Control_2_PDI.ipynb) (o [notebooks/Control_1_PDI.ipynb](notebooks/Control_1_PDI.ipynb)).
 2. Seleccionar el intérprete Python que disponga de `numpy`, `matplotlib`, `Pillow`, `pydicom` y `nibabel`.
 3. Ejecutar **"Run All"** para reproducir de principio a fin todas las tablas, métricas y visualizaciones del pipeline integrado.

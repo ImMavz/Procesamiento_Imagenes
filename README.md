@@ -18,7 +18,7 @@ Este repositorio contiene la implementación algorítmica completa, desarrollada
 ## 📁 Estructura del Proyecto
 
 ```
-control1/
+control1_2/
 ├── .agents/skills/                   # Reglas permanentes y rúbrica de sustentación
 │   ├── control-1-defense-prep.md     # Estándares de sustentación, trade-offs e hiperparámetros
 │   ├── medical-imaging-domain.md     # Fisiología radiométrica, 16 bits, HU y anonimización
@@ -51,7 +51,7 @@ control1/
    source .venv/bin/activate
    ```
 2. **Abrir en VS Code o Jupyter:**
-   - Abrir el archivo `control1/notebooks/Control_1_PDI.ipynb` o `control1/notebooks/prueba1.ipynb`.
+   - Abrir el archivo `control1_2/notebooks/Control_1_PDI.ipynb` o `control1_2/notebooks/prueba1.ipynb`.
    - Seleccionar el kernel de Python (`.venv` o `Python (PDI Control 1)`).
    - Ejecutar celda por celda o presionar **Run All**. Todas las celdas se ejecutan sin errores en $< 15$ segundos.
 

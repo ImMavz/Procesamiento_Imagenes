@@ -285,7 +285,7 @@ def create_notebook():
     # =========================================================================
     add_code([
         "# Definición robusta de rutas a las 3 imágenes del proyecto\n",
-        "raices = [Path.cwd(), Path.cwd() / 'control1', Path.cwd().parent, Path.cwd().parent / 'control1']\n",
+        "raices = [Path.cwd(), Path.cwd() / 'control1_2', Path.cwd().parent, Path.cwd().parent / 'control1_2']\n",
         "RAIZ_PROYECTO = next((r for r in raices if (r / 'imagenes').is_dir()), None)\n",
         "if RAIZ_PROYECTO is None:\n",
         "    raise FileNotFoundError(f\"No se encontró la carpeta 'imagenes'. Directorio actual: {Path.cwd()}\")\n",
@@ -1511,12 +1511,12 @@ def create_notebook():
         "nbformat_minor": 4
     }
 
-    ruta_pdi = "control1/notebooks/Control_1_PDI.ipynb"
+    ruta_pdi = "control1_2/notebooks/Control_1_PDI.ipynb"
     with open(ruta_pdi, "w", encoding="utf-8") as f:
         json.dump(notebook, f, indent=1, ensure_ascii=False)
     print(f"[OK] Notebook maestro generado con éxito en: {ruta_pdi}")
 
-    ruta_prueba1 = "control1/notebooks/prueba1.ipynb"
+    ruta_prueba1 = "control1_2/notebooks/prueba1.ipynb"
     with open(ruta_prueba1, "w", encoding="utf-8") as f:
         json.dump(notebook, f, indent=1, ensure_ascii=False)
     print(f"[OK] Notebook de prueba sincronizado en: {ruta_prueba1}")
