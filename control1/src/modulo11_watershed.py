@@ -86,6 +86,68 @@ def construir_marcadores_watershed(mascara_limpia: np.ndarray,
     }
 
 
+def transformada_distancia_morfologica(mascara_binaria: np.ndarray,
+                                       se: np.ndarray) -> np.ndarray:
+    """
+    Calcula la transformada de distancia discreta desde cero mediante erosiones
+    morfológicas sucesivas: cada píxel almacena cuántas erosiones soporta antes
+    de desaparecer, aislando los núcleos profundos de regiones que se tocan.
+    """
+    actual = (mascara_binaria.copy() > 0).astype(np.uint8)
+    distancia = np.zeros(actual.shape, dtype=np.int32)
+    while np.any(actual):
+        distancia += actual
+        actual = erosion_binaria(actual, se)
+    return distancia
+
+
+def construir_marcadores_watershed_multiclase(mascaras_clases: list[tuple[np.ndarray, int, int]],
+                                              se_distancia: np.ndarray,
+                                              mascara_fondo_base: np.ndarray,
+                                              se_dilatacion_fondo: np.ndarray) -> dict:
+    """
+    Construye marcadores Watershed combinando múltiples clases tisulares (p. ej.
+    sustancia blanca/brillante + sustancia gris/corteza en RM T1) separadas
+    mediante transformada de distancia morfológica.
+
+    Parámetros:
+        mascaras_clases: Lista de tuplas (mascara_binaria, dist_minima, area_minima).
+        se_distancia: Elemento estructural usado en las erosiones sucesivas.
+        mascara_fondo_base: Máscara envolvente del objeto global (p. ej. cabeza completa).
+        se_dilatacion_fondo: Elemento estructural para alejar el fondo seguro.
+    """
+    mask_bg_src = (mascara_fondo_base.copy() > 0).astype(np.uint8)
+    fondo_dilatado = dilatacion_binaria(mask_bg_src, se_dilatacion_fondo)
+    fondo_seguro = (1 - fondo_dilatado).astype(np.uint8)
+
+    marcadores = np.zeros(mask_bg_src.shape, dtype=np.int32)
+    marcadores[fondo_seguro == 1] = 1
+
+    frente_seguro = np.zeros(mask_bg_src.shape, dtype=np.uint8)
+    siguiente_etiqueta = 2
+    total_objetos = 0
+
+    for mascara_c, dist_min, area_min in mascaras_clases:
+        dist = transformada_distancia_morfologica(mascara_c, se_distancia)
+        nucleos = ((dist >= dist_min) & (frente_seguro == 0) & (fondo_seguro == 0)).astype(np.uint8)
+        comp, n_comp = etiquetar_componentes_conectados(nucleos, area_minima=area_min)
+        if n_comp > 0:
+            activos = (comp > 0)
+            marcadores[activos] = comp[activos] + (siguiente_etiqueta - 1)
+            frente_seguro[activos] = 1
+            siguiente_etiqueta += n_comp
+            total_objetos += n_comp
+
+    zona_desconocida = (marcadores == 0).astype(np.uint8)
+    return {
+        'marcadores': marcadores,
+        'fondo_seguro': fondo_seguro,
+        'frente_seguro': frente_seguro,
+        'zona_desconocida': zona_desconocida,
+        'num_objetos': total_objetos
+    }
+
+
 def watershed_por_marcadores(superficie_gradiente: np.ndarray,
                              marcadores: np.ndarray) -> dict:
     """
